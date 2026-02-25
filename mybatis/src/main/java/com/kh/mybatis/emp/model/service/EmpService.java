@@ -26,6 +26,20 @@ public class EmpService {
 		return list;
 	}
 
+	public List selectJobList() {
+		SqlSession session = SqlSessionTemplate.getSession();
+		List<Map<String, Object>> list = dao.selectAll(session);
+		session.close();
+		return list;
+	}
+	
+	public List selectJobList(SqlSession session) {
+		return session.selectList("emp.selectJobList");
+	}
+	
+	public List search3(SqlSession session, Map < String, Object > param) {
+		return session.selectList("emp.search3",param);
+	}
 }
 
 

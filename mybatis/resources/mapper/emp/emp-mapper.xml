@@ -32,6 +32,13 @@
 		FROM EMP
 		ORDER BY EMP_ID DESC
 	</select>
+	<select id="search2" resultType="map">
+		SELECT *
+		FROM (
+			SELECT E.*
+			, DECODE(SUBSTR (EMP_NO , 8, 1), '1','남','3','남','여') GENDER
+			FROM EMP E
+		)
 	
 	<!-- 
 		where 태그는 몸통부분이 비어있다면 where 키워드를 제거하고, 
@@ -77,7 +84,32 @@
 			</if>
 		</if>
 	</where>
-	
+	</select>
+	<select id="selectJobList" resultType="map">
+		SELECT
+			JOB_CODE, JOB_NAME
+		FROM JOB
+	</select>
+	<!-- 컬렉션(배열) 형태의 데이터를 바인딩 -->
+	<select id="search3" resultType="map">
+		SELECT
+			*
+		FROM EMP E
+		LEFT JOIN DEPT D ON (DEPT_CODE = DEPT_ID)
+		LEFT JOIN JOB J ON (E.JOB_CODE = J.JOB_CODE)
+		
+		<!--WHERE JOB_CODE IN ('J1', 'J2', 'J3',...)-->
+		<where>
+			<if test="arr != null">
+				JOB_CODE IN
+				<foreach item="jobcode" 
+				collection="arr" separator=","
+				open="(" close=")">
+					#{jobcode}
+				</foreach>
+			</if>
+		</where>
+	</select>
 </mapper>
 
 
